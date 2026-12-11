@@ -20,6 +20,15 @@
 
 </div>
 
+> [!CAUTION]
+> ## ⚠️ USE AT YOUR OWN RISK ⚠️
+>
+> **I am not responsible for any damage to your PC, data loss, security problems, or other issues that result from using this project.**
+>
+> These scripts run as administrator and change Windows services and firewall rules. They are provided **as is, with no warranty of any kind**. Read the scripts and make sure you understand what they do before running them.
+>
+> I am also not responsible for any third-party software linked here, including Sunshine, Moonlight, and Virtual Display Driver.
+
 ---
 
 ## Overview 🎮

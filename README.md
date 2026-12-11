@@ -1,6 +1,6 @@
 <div align="center">
 
-# ☀️ SunshineToggle
+# ☀️ Sunshine Display - A self hosting PC streaming platform that streams directly to your laptop
 
 **Turn Sunshine game streaming on when you want to play, and fully off when you don't.**
 

@@ -47,23 +47,20 @@ A few design choices:
 
 ## Issues I ran into
 
-**Sunshine wasn't installed on the PC where the scripts were written.**
-There was nothing real to test against, so I used a simulated Sunshine service and firewall. The tests covered turning it on and off twice, a service that refuses to stop, and bad IP addresses.
+**I wrote the scripts before installing Sunshine.**
+I made them on my laptop first, so early tests used a simulated Sunshine service and firewall. Everything has since been fully tested with Sunshine installed.
 
 **The tests failed, but the scripts were fine.**
 A helper function in the test script was named `R`, which is already a PowerShell alias for `Invoke-History`. PowerShell ran the alias instead. Renaming the function fixed it.
-
-**Turning on every Sunshine rule could break streaming.**
-The original plan was to toggle all of Sunshine's firewall rules. In Windows, a Block rule beats an Allow rule, so enabling one would lock Moonlight out. The scripts now only toggle Allow rules and warn about active Block rules.
-
-**A stuck service could have left the firewall open.**
-If stopping Sunshine failed, the script could have quit before closing the rules. Each step in OFF now handles its own errors, so the firewall still gets closed.
 
 **My Wi-Fi was set to Public.**
 Limiting the rules to Private networks would have blocked Moonlight. That limit is now optional (`-PrivateOnly`), and Setup warns you if the network isn't Private.
 
 **Moving the folder breaks the shortcuts.**
 They point to the scripts' full path, so Setup has to be run again after a move.
+
+> [!TIP]
+> **Controller setup:** I connect my controller to my main PC instead of the laptop I'm streaming to, because it gives me better input delay. With a wireless controller, you could leave it connected to the host PC for a more mobile setup that still feels responsive.
 
 <!-- Add any issues from installing or using Sunshine and Moonlight here, in the same format:
 
@@ -164,8 +161,3 @@ $rules | Set-NetFirewallRule -RemoteAddress Any
 **Video I followed**
 
 - [Self Hosted Game Streaming / Remote Desktop Server (Sunshine + Moonlight)](https://www.youtube.com/watch?v=HVuYQ8UQ9Yg&t=192s) by Madhu Kraft
-
----
-
-> [!TIP]
-> **Controller setup:** I connect my controller to my main PC instead of the laptop I'm streaming to, because it gives me better input delay. With a wireless controller, you could leave it connected to the host PC for a more mobile setup that still feels responsive.

@@ -9,7 +9,7 @@
 ![Host: Sunshine](https://img.shields.io/badge/Host-Sunshine-F5A623?style=flat-square)
 ![Client: Moonlight](https://img.shields.io/badge/Client-Moonlight-6C757D?style=flat-square)
 
-[Overview](#overview) · [How it works](#how-it-works) · [Issues I ran into](#issues-i-ran-into) · [Setup](#setup) · [Troubleshooting](#troubleshooting) · [Resources](#resources)
+[Overview](#overview) · [How it works](#how-it-works) · [Known Issues](#known-issues) · [Setup](#setup) · [Troubleshooting](#troubleshooting) · [Resources](#resources)
 
 </div>
 
@@ -45,7 +45,7 @@ A few design choices:
 - **It checks its own work.** ON and OFF read the real state back at the end instead of assuming they worked.
 - **It's safe to run twice.** Turning Sunshine on when it's already on does no harm.
 
-## Issues I ran into
+## Known Issues 💥
 
 **I wrote the scripts before installing Sunshine.**
 I made them on my laptop first, so early tests used a simulated Sunshine service and firewall. Everything has since been fully tested with Sunshine installed.

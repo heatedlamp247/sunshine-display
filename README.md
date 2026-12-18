@@ -35,7 +35,17 @@
 
 I use [Sunshine](https://github.com/SunshineStream/Sunshine) to stream games from my Windows PC to my laptop, which runs [Moonlight](https://github.com/moonlight-stream/moonlight-qt). Everything stays on my home network. I also use [Virtual Display Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver), which lets me stream games with my PC's monitors turned off.
 
-![Diagram: a controller connects to the gaming PC, where Virtual Display Driver feeds Sunshine. Sunshine streams over the home network to Moonlight on the laptop.](images/overview.png)
+```mermaid
+flowchart LR
+    C["🎮 Controller"] --> PC
+    subgraph PC["🖥️ Gaming PC"]
+        V["Virtual Display Driver"] --> S["Sunshine"]
+    end
+    subgraph L["💻 Laptop"]
+        M["Moonlight"]
+    end
+    S -- "Home network" --> M
+```
 
 By default, Sunshine starts with Windows and leaves its firewall rules open all the time. I only stream to one laptop, so I didn't want Sunshine running and reachable when I wasn't playing.
 

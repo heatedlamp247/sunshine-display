@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="Controller to gaming PC, then Sunshine streams over the home network to Moonlight on the laptop">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1430"/><stop offset=".5" stop-color="#0f1420"/><stop offset="1" stop-color="#0d1b36"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a4b00"/><stop offset="1" stop-color="#6b3500"/></linearGradient>
+  <linearGradient id="vdd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6438b8"/><stop offset="1" stop-color="#3f2585"/></linearGradient>
+  <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a56cf"/><stop offset="1" stop-color="#22327f"/></linearGradient>
+  <linearGradient id="stream" gradientUnits="userSpaceOnUse" x1="526" y1="0" x2="692" y2="0"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#8fa8ff"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a5e"/><stop offset="1" stop-color="#e0567a"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="screen"><rect x="704" y="98" width="144" height="92" rx="6"/></clipPath>
+</defs>
+<style>
+  text{font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;font-weight:600;font-size:26px;fill:#f4f6fa;text-anchor:middle}
+  .flow{fill:none;stroke-width:4;stroke-linecap:round;stroke-dasharray:2 12;animation:flow .7s linear infinite}
+  .rays{transform-origin:314px 310px;animation:spin 14s linear infinite}
+  .halo{animation:pulse 2.4s ease-in-out infinite}
+  .hills{animation:scroll 4s linear infinite}
+  .hero{animation:jump 1.33s ease-in-out infinite}
+  @keyframes flow{to{stroke-dashoffset:-14}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{50%{opacity:.25}}
+  @keyframes scroll{to{transform:translateX(-72px)}}
+  @keyframes jump{0%,50%,100%{transform:translateY(0)}25%{transform:translateY(-22px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.packet{display:none}}
+</style>
+
+<rect x="1" y="1" width="898" height="418" rx="22" fill="url(#bg)" stroke="#3d444d" stroke-width="2"/>
+
+<!-- Containers -->
+<g fill="#ffffff" fill-opacity=".045" stroke-width="2">
+  <rect x="250" y="30" width="300" height="360" rx="18" stroke="#7d6a9c"/>
+  <rect x="676" y="30" width="200" height="360" rx="18" stroke="#5f75b5"/>
+</g>
+<text x="400" y="74">Gaming PC</text>
+<text x="776" y="74">Laptop</text>
+
+<!-- Connections -->
+<path class="flow" d="M196 210H246" stroke="#5ee0c0"/>
+<path class="flow" d="M400 198V256" stroke="#b79bff"/>
+<path class="flow" d="M532 310H686" stroke="url(#stream)"/>
+<path class="flow" d="M776 256V202" stroke="#8fa8ff"/>
+<text x="613" y="250" style="font-size:24px">Home</text>
+<text x="613" y="280" style="font-size:24px">network</text>
+
+<!-- Controller -->
+<rect x="24" y="148" width="168" height="124" rx="16" fill="#173b38" stroke="#5ee0c0" stroke-width="2"/>
+<path d="M88 168h40c14 0 20 12 22 28 2 14-12 18-20 6l-4-6H90l-4 6c-8 12-22 8-20-6 2-16 8-28 22-28z" fill="#5ee0c0"/>
+<path d="M90 176v12M84 182h12" stroke="#173b38" stroke-width="4" stroke-linecap="round"/>
+<circle cx="122" cy="186" r="3.5" fill="#173b38"/><circle cx="130" cy="178" r="3.5" fill="#173b38"/>
+<text x="108" y="248">Controller</text>
+
+<!-- Virtual Display Driver -->
+<rect x="274" y="98" width="252" height="96" rx="16" fill="url(#vdd)" stroke="#b79bff" stroke-width="2"/>
+<text x="400" y="138">Virtual Display</text>
+<text x="400" y="170">Driver</text>
+
+<!-- Sunshine -->
+<rect class="halo" x="274" y="262" width="252" height="96" rx="16" fill="none" stroke="#ffb52e" stroke-width="5" filter="url(#glow)"/>
+<rect x="274" y="262" width="252" height="96" rx="16" fill="url(#sun)" stroke="#ffb52e" stroke-width="2"/>
+<g class="rays" stroke="#ffd05c" stroke-width="4" stroke-linecap="round">
+  <path d="M314 288v6M314 326v6M292 310h6M330 310h6M298.400 294.400l4.300 4.300M325.300 321.300l4.300 4.300M298.400 325.600l4.300-4.300M325.300 298.700l4.300-4.300"/>
+</g>
+<circle cx="314" cy="310" r="10" fill="#ffd05c"/>
+<text x="424" y="319">Sunshine</text>
+
+<!-- Laptop screen with a tiny game -->
+<rect x="700" y="94" width="152" height="100" rx="10" fill="#05070c" stroke="#8fa8ff" stroke-width="2"/>
+<g clip-path="url(#screen)">
+  <rect x="704" y="98" width="144" height="92" fill="url(#sky)"/>
+  <circle cx="816" cy="124" r="12" fill="#ffd98a"/>
+  <path class="hills" d="M704 172q18-34 36 0t36 0t36 0t36 0t36 0t36 0V190H704z" fill="#4a2470"/>
+  <rect x="704" y="174" width="144" height="16" fill="#1d1238"/>
+  <g class="hero"><rect x="738" y="156" width="18" height="18" rx="4" fill="#5ee0c0"/><rect x="748" y="161" width="4" height="5" fill="#0d1b36"/></g>
+</g>
+
+<!-- Moonlight -->
+<rect x="692" y="262" width="168" height="96" rx="16" fill="url(#moon)" stroke="#8fa8ff" stroke-width="2"/>
+<path d="M782 274a13 13 0 1 0 9 20a11 11 0 0 1-9-20z" fill="#dfe6ff"/>
+<text x="776" y="338">Moonlight</text>
+
+<!-- Moving packets -->
+<g class="packet" filter="url(#glow)">
+  <circle r="6" fill="#5ee0c0" cx="-20"><animateMotion dur="1.2s" repeatCount="indefinite" path="M216 210H266"/></circle>
+  <circle r="7" fill="#ffd05c"><animateMotion dur="1.5s" repeatCount="indefinite" path="M532 310H686"/></circle>
+  <circle r="7" fill="#ffffff"><animateMotion dur="1.5s" begin="-.5s" repeatCount="indefinite" path="M532 310H686"/></circle>
+  <circle r="7" fill="#8fa8ff"><animateMotion dur="1.5s" begin="-1s" repeatCount="indefinite" path="M532 310H686"/></circle>
+</g>
+</svg>
